@@ -23,35 +23,22 @@ Create a custom AWS VPC with one public subnet and deploy an Ubuntu EC2 instance
 
 **Implementation:** Apache2 Web Server.
 
+## Architecture Diagram
+<img width="1536" height="1024" alt="AWS Apache2 Web Server Architecture" src="https://github.com/user-attachments/assets/ebcde450-ffad-4881-b00d-d62f842be235" />
+
 ---
 
-## Architecture
+## Architecture Flow
 
-```text
-                 INTERNET
-                    |
-                    |
-           Internet Gateway
-                    |
-                    |
-          Webpage-RouteTable
-                    |
-                    |
-             Public-Subnet
-              10.0.0.0/20
-                    |
-                    |
-              Ubuntu EC2
-                    |
-                    |
-                Apache2
-                 Port 80
-                    |
-                    |
-              HTML Website
-             /var/www/html
-```
-
+```mermaid
+flowchart LR
+    A["👤 User"] --> B["🌐 Browser"]
+    B --> C["🌐 Internet"]
+    C --> D["☁️ Internet Gateway"]
+    D --> E["🔐 Security Group"]
+    E --> F["🖥️ Ubuntu EC2 Instance"]
+    F --> G["🚀 Apache2 Web Server"]
+    G --> H["📄 HTML Webpage"]
 ---
 
 ## AWS Resources Created
