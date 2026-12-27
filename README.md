@@ -39,7 +39,6 @@ flowchart LR
     E --> F["🖥️ Ubuntu EC2 Instance"]
     F --> G["🚀 Apache2 Web Server"]
     G --> H["📄 HTML Webpage"]
----
 
 ## AWS Resources Created
 
