@@ -286,3 +286,9 @@ A custom VPC, public subnet, Internet Gateway, route table, and Security Group w
 An Ubuntu EC2 instance was launched, Apache2 was installed, and a static HTML website was hosted successfully.
 
 This project provides practical experience with AWS networking, EC2 deployment, Linux administration, Security Groups, and Apache2 web server configuration.
+
+## 👨‍💻 Developed By
+
+**Shubham Dahake**
+
+**Live Project:** http://PUBLIC_IP
