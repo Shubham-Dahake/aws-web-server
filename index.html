@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS EC2 Web Server Deployment</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f8fc;
+    color: #26384b;
+}
+
+/* NAVBAR */
+header {
+    background: #101f33;
+    padding: 24px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #ffae42;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #ffae42;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(110deg, #18334f, #245b7e);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero-tag {
+    display: inline-block;
+    border: 1px solid #ffae42;
+    color: #ffcb79;
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: 44px;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e0eaf4;
+}
+
+/* COMMON SECTIONS */
+section {
+    padding: 65px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    color: #18334f;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: #78899b;
+    font-size: 16px;
+}
+
+/* OVERVIEW */
+.overview {
+    background: #f4f8fc;
+    text-align: center;
+}
+
+.overview-text {
+    max-width: 950px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #35465a;
+}
+
+/* SERVICES */
+.services {
+    background: #f4f8fc;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 13px;
+    border-top: 5px solid #f5a623;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+}
+
+.service-icon {
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.service-card h3 {
+    font-size: 20px;
+    color: #18334f;
+    margin-bottom: 18px;
+}
+
+.service-card p {
+    font-size: 15px;
+    color: #718096;
+    line-height: 1.6;
+}
+
+/* ARCHITECTURE */
+.architecture {
+    background: #eaf1f8;
+}
+
+.architecture-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.flow-card {
+    background: white;
+    width: 170px;
+    min-height: 95px;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    text-align: center;
+    font-weight: bold;
+    color: #18334f;
+}
+
+.flow-icon {
+    font-size: 23px;
+}
+
+.arrow {
+    color: #e9a12c;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* CONFIGURATION TABLE */
+.configuration {
+    background: #f4f8fc;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #183e59;
+    color: white;
+    text-align: left;
+    padding: 20px 17px;
+    font-size: 16px;
+}
+
+td {
+    padding: 19px 17px;
+    border: 1px solid #e0e6ed;
+    font-size: 16px;
+}
+
+tr:nth-child(even) {
+    background: #f3f7fa;
+}
+
+tr:hover {
+    background: #eaf1f8;
+}
+
+/* FOOTER */
+footer {
+    background: #101f33;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 8px;
+        display: inline-block;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">☁ AWS CLOUD PROJECT</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#services">Services</a>
+        <a href="#architecture">Architecture</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-tag">CLOUD COMPUTING PROJECT</div>
+
+    <h1>Web Server Deployment on AWS EC2</h1>
+
+    <p>
+        Deploying and hosting a website on an Amazon EC2 virtual
+        server using Ubuntu Linux and Apache Web Server.
+    </p>
+
+</section>
+
+<!-- PROJECT OVERVIEW -->
+<section class="overview" id="overview">
+
+    <div class="section-heading">
+        <h2>Project Overview</h2>
+        <p>Understanding the purpose of this deployment</p>
+    </div>
+
+    <p class="overview-text">
+        This project demonstrates how to launch an Amazon EC2 instance,
+        configure an Ubuntu operating system, install and configure the
+        Apache2 web server, and host a static website that can be accessed
+        through the internet using the instance's public IP address.
+    </p>
+
+</section>
+
+<!-- AWS SERVICES -->
+<section class="services" id="services">
+
+    <div class="section-heading">
+        <h2>AWS Services & Technologies</h2>
+        <p>Tools used to deploy and host this website</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="service-icon">☁️</div>
+            <h3>Amazon EC2</h3>
+            <p>
+                AWS virtual server used to host and run the website.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🐧</div>
+            <h3>Ubuntu Linux</h3>
+            <p>
+                Operating system installed on the EC2 instance.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🌐</div>
+            <h3>Apache2</h3>
+            <p>
+                Web server responsible for delivering website content.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🔒</div>
+            <h3>Security Group</h3>
+            <p>
+                Controls inbound network traffic to the EC2 instance.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DEPLOYMENT ARCHITECTURE -->
+<section class="architecture" id="architecture">
+
+    <div class="section-heading">
+        <h2>Deployment Architecture</h2>
+        <p>How a visitor reaches the hosted website</p>
+    </div>
+
+    <div class="architecture-flow">
+
+        <div class="flow-card">
+            <div class="flow-icon">💻</div>
+            Client Browser
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="flow-card">
+            <div class="flow-icon">🌐</div>
+            Internet
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="flow-card">
+            <div class="flow-icon">☁️</div>
+            AWS EC2
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="flow-card">
+            <div class="flow-icon">🌐</div>
+            Apache2
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="flow-card">
+            <div class="flow-icon">📄</div>
+            Website
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DEPLOYMENT CONFIGURATION -->
+<section class="configuration">
+
+    <div class="section-heading">
+        <h2>Deployment Configuration</h2>
+        <p>Overview of the server setup</p>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Configuration</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Cloud Provider</td>
+                    <td>Amazon Web Services (AWS)</td>
+                </tr>
+
+                <tr>
+                    <td>Compute Service</td>
+                    <td>Amazon EC2</td>
+                </tr>
+
+                <tr>
+                    <td>Operating System</td>
+                    <td>Ubuntu Linux</td>
+                </tr>
+
+                <tr>
+                    <td>Web Server</td>
+                    <td>Apache2</td>
+                </tr>
+
+                <tr>
+                    <td>Website Type</td>
+                    <td>Static HTML and CSS</td>
+                </tr>
+
+                <tr>
+                    <td>Access Method</td>
+                    <td>EC2 Public IP Address</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>© 2026 AWS Cloud Computing Project | Hosted on Amazon EC2</p>
+
+    <p>Powered by Ubuntu Linux & Apache2</p>
+
+</footer>
+
+</body>
+</html>
